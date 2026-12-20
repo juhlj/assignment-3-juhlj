@@ -7,7 +7,18 @@ We can disassemble the given "faulty" binary to understand why it crashed using
 ```aarch64-none-linux-gnu-objdump --disassemble=faulty_write faulty.ko```
 With --disassemble=faulty_write we can choose the section we want to disassemble, if you were to use -S it would display source code if debug symbols were available for the binary.
 
-###Kernel panic log
+###Disassembled function
+Below is the disassembled faulty_write.
+We can see that NULL is moved into the x1 register, and the function then attempts to dereference the NULL pointer through [x1], resulting in a kernel NULL pointer dereference.
+```
+   0:	d2800001 	mov	x1, #0x0                   	// #0
+   4:	d2800000 	mov	x0, #0x0                   	// #0
+   8:	d503233f 	paciasp
+   c:	d50323bf 	autiasp
+  10:	b900003f 	str	wzr, [x1]
+```
+
+####Kernel panic log
 ```
 Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
 Mem abort info:
@@ -54,13 +65,4 @@ Code: d2800001 d2800000 d503233f d50323bf (b900003f)
 ```
 
 
-####Disassembled function
-Below is the disassembled faulty_write.
-We can see that NULL is moved into the x1 register, and the function then attempts to dereference the NULL pointer through [x1], resulting in a kernel NULL pointer dereference.
-```
-   0:	d2800001 	mov	x1, #0x0                   	// #0
-   4:	d2800000 	mov	x0, #0x0                   	// #0
-   8:	d503233f 	paciasp
-   c:	d50323bf 	autiasp
-  10:	b900003f 	str	wzr, [x1]
-```
+
