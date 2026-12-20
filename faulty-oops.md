@@ -1,13 +1,13 @@
-#Faulty kernel panic analysis
+# Faulty kernel panic analysis
 
-##Summary
+## Summary
 The kernel panic occurs due to a NULL pointer dereference, as shown in the kernel panic log.
 In the pc register, we can see the faulting instruction occurs in the function faulty_write, at 0x10 bytes into the function.
 We can disassemble the given "faulty" binary to understand why it crashed using 
 ```aarch64-none-linux-gnu-objdump --disassemble=faulty_write faulty.ko```
-With --disassemble=faulty_write we can choose the section we want to disassemble, if you were to use -S it would display source code if debug symbols were available for the binary.
+With --disassemble= we can choose the section we want to disassemble, if you were to use -S it would display source code if debug symbols were available for the binary.
 
-###Disassembled function
+### Disassembled function
 Below is the disassembled faulty_write.
 We can see that NULL is moved into the x1 register, and the function then attempts to dereference the NULL pointer through [x1], resulting in a kernel NULL pointer dereference.
 ```
@@ -18,7 +18,7 @@ We can see that NULL is moved into the x1 register, and the function then attemp
   10:	b900003f 	str	wzr, [x1]
 ```
 
-####Kernel panic log
+#### Kernel panic log
 ```
 Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
 Mem abort info:
