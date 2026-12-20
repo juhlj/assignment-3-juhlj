@@ -59,7 +59,7 @@ Data abort info:
   ISV = 0, ISS = 0x00000045
   CM = 0, WnR = 1
 ``` 
-***WnR = 1*** tells us that this was a write and not a read, as this quite literally means write not read, as is equals to 1, indicating a truthy value.
+***WnR = 1*** tells us that this was a write and not a read, as this quite literally means write not read, and is equals to 1, indicating a truthy value.
 From the given lines, we could also assumed that this was caused by a shell, we also know that out of tree modules "faulty", "hello" and "scull" are loaded.
 ``` 
 Modules linked in: faulty(O) hello(O) scull(O)
