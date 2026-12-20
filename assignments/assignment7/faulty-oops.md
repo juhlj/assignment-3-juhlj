@@ -81,3 +81,7 @@ We can see that NULL is moved into the x1 register, and the function then attemp
    c:	d50323bf 	autiasp
   10:	b900003f 	str	wzr, [x1]
 ```
+In a C function, this would look equivalent to
+```
+*(int *)0 = 0;
+```
