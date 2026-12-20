@@ -1,5 +1,5 @@
-# Faulty kernel panic analysis
-## Kernel panic log
+# Faulty kernel oops analysis
+## Kernel oops log
 ```
 Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
 Mem abort info:
@@ -46,7 +46,7 @@ Code: d2800001 d2800000 d503233f d50323bf (b900003f)
 ```
 
 ### Summary
-The kernel panic occurs due to a NULL pointer dereference, as shown in the kernel panic log.
+The kernel oops occurs due to a NULL pointer dereference, as shown in the kernel oops log.
 
 In the pc register, we can see the faulting instruction occurs at 0x10 in the faulty_write function, the 0x20 would indicate that the function spans 0x20 bytes in size.
 From the call trace we can also reasonably assume that this was invoked through the write syscall as indicated by 
